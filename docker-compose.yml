@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Frontend Next.js
+  frontend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - NEXT_PUBLIC_OCR_BACKEND_URL=http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - formsocr-network
+
+  # Backend OCR Service
+  backend:
+    build: ./railway-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - ALLOWED_ORIGINS=http://localhost:3000,https://localhost:3000
+      - OCR_CONFIDENCE_THRESHOLD=0.7
+      - OCR_MAX_PROCESSING_TIME=300000
+      - OCR_BATCH_CONCURRENCY=3
+    volumes:
+      - ./railway-backend/uploads:/app/uploads
+      - ./railway-backend/logs:/app/logs
+    networks:
+      - formsocr-network
+
+  # Redis (optionnel pour cache)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - formsocr-network
+
+networks:
+  formsocr-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+    driver: local

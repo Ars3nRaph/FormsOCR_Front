@@ -1,0 +1,47 @@
+{
+  "name": "FormsOCR Backend OCR",
+  "description": "Service OCR backend avec Tesseract et RapidOCR pour FormsOCR Studio",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfile": "Dockerfile"
+  },
+  "deploy": {
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 30,
+    "restartPolicyType": "ALWAYS"
+  },
+  "env": {
+    "PORT": {
+      "description": "Port d'écoute du serveur",
+      "default": "3001"
+    },
+    "NODE_ENV": {
+      "description": "Environnement Node.js",
+      "default": "production"
+    },
+    "SUPABASE_URL": {
+      "description": "URL de votre projet Supabase",
+      "required": true
+    },
+    "SUPABASE_SERVICE_ROLE_KEY": {
+      "description": "Clé de service Supabase",
+      "required": true
+    },
+    "ALLOWED_ORIGINS": {
+      "description": "Origines autorisées pour CORS",
+      "default": "*"
+    },
+    "OCR_CONFIDENCE_THRESHOLD": {
+      "description": "Seuil de confiance OCR par défaut",
+      "default": "0.7"
+    },
+    "OCR_MAX_PROCESSING_TIME": {
+      "description": "Temps max de traitement OCR (ms)",
+      "default": "300000"
+    },
+    "OCR_BATCH_CONCURRENCY": {
+      "description": "Nombre de documents traités en parallèle",
+      "default": "3"
+    }
+  }
+}

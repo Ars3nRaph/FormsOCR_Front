@@ -1,0 +1,59 @@
+{
+  "name": "FormsOCR Studio",
+  "description": "Plateforme SaaS OCR pour l'extraction de données à partir de PDF",
+  "repository": "https://github.com/your-username/formsocr-studio",
+  "logo": "https://assets.vercel.com/image/upload/v1588805858/repositories/vercel/logo.png",
+  "success_url": "/dashboard",
+  "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": {
+      "description": "URL de votre projet Supabase",
+      "value": "https://your-project-ref.supabase.co"
+    },
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": {
+      "description": "Clé anonyme publique de Supabase",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    },
+    "SUPABASE_SERVICE_ROLE_KEY": {
+      "description": "Clé de service Supabase (privée)",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    },
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": {
+      "description": "Clé publique Stripe",
+      "value": "pk_live_..."
+    },
+    "STRIPE_SECRET_KEY": {
+      "description": "Clé secrète Stripe",
+      "value": "sk_live_..."
+    },
+    "STRIPE_WEBHOOK_SECRET": {
+      "description": "Secret du webhook Stripe",
+      "value": "whsec_..."
+    },
+    "STRIPE_PRICE_ID_NIV1": {
+      "description": "ID du prix Stripe pour Niveau 1 (4.90€)",
+      "value": "price_..."
+    },
+    "STRIPE_PRICE_ID_NIV2": {
+      "description": "ID du prix Stripe pour Niveau 2 (14.90€)",
+      "value": "price_..."
+    },
+    "STRIPE_PRICE_ID_PRO": {
+      "description": "ID du prix Stripe pour Pro (29.90€)",
+      "value": "price_..."
+    },
+    "NEXTAUTH_SECRET": {
+      "description": "Secret aléatoire pour NextAuth",
+      "generate": true
+    }
+  },
+  "build": {
+    "env": {
+      "NEXT_TELEMETRY_DISABLED": "1"
+    }
+  },
+  "functions": {
+    "app/api/stripe/webhook.js": {
+      "maxDuration": 10
+    }
+  }
+}
